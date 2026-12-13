@@ -1,16 +1,19 @@
 # HardwareMon transition
 
-Editable 7.5-second HyperFrames composition for the next-generation announcement. It illustrates the planned architecture, not a finished interface.
+The HyperFrames source is a 7.5-second architecture announcement, using the HardwareMon blue palette. The README embeds a separate, locally generated animated GIF preview. The GIF is not a HyperFrames export.
 
-With Node.js, Chrome and FFmpeg available, run these commands from this directory:
+To render the editable composition, install Node.js 22 or newer, Chrome and FFmpeg, then run from this directory:
 
 ```sh
 npx hyperframes lint
-npx hyperframes check
-npx hyperframes render --format gif --fps 15 --output ../transition.gif
-npx hyperframes render --output ../transition.mp4
+npx hyperframes validate
+npx hyperframes inspect
+npx hyperframes render --fps 30 --output ../transition.mp4
+ffmpeg -i ../transition.mp4 -vf "fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" -loop 0 ../transition.gif
 ```
 
-The GIF is intended for inline GitHub README playback. After checking the rendered output, change the README image path to `assets/branding/transition.gif` and commit the GIF. The existing `transition.svg` is a self-contained preview with a short vector animation and a readable static fallback. The HyperFrames composition has not been rendered or linted yet.
+Review the video before replacing the inline preview. The HyperFrames CLI was unavailable in the editing environment, so its lint, validation, inspection and MP4 export have not been run.
+
+The still-readable SVG is also available at [transition.svg](../transition.svg).
 
 Reference: https://github.com/heygen-com/hyperframes

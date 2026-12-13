@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/branding/transition.svg" width="960" alt="Planned transition from Flutter and Python to native interfaces, a Rust engine and direct OS APIs">
+  <img src="assets/branding/transition.gif" width="720" alt="Planned transition from Flutter and Python to native interfaces, a Rust engine and direct OS APIs">
 </p>
 
 HardwareMon started as a small Python hardware monitor. Today it supports Windows, Linux, macOS and Android, with a native iOS implementation in development. It includes historical analytics, gaming sessions, benchmarks and plugins.
@@ -117,4 +117,4 @@ If you have suggestions for the rewrite, please open an issue. For hardware requ
 
 The [current implementation documentation](README.current.md) remains available for contributors working on existing code.
 
-<sub>Transition artwork: [editable HyperFrames composition and render instructions](assets/branding/hyperframes/README.md).</sub>
+<sub>Transition: animated preview · [editable HyperFrames source and export instructions](assets/branding/hyperframes/README.md).</sub>
