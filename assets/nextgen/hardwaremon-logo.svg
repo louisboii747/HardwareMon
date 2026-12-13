@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title">
+  <title id="title">HardwareMon</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#7985F4"/>
+      <stop offset="1" stop-color="#4D58C8"/>
+    </linearGradient>
+  </defs>
+  <path d="M42 36V156 M150 36V156 M42 96H69L83 69L109 123L123 96H150"
+        fill="none" stroke="url(#ink)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
