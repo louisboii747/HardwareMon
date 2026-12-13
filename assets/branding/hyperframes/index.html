@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HardwareMon — A new foundation</title>
+<style>
+html,body{margin:0;width:960px;height:336px;overflow:hidden;background:#111423}
+#stage{position:relative;width:960px;height:336px}
+#stage svg{position:absolute;inset:0;display:block}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="stage" data-composition-id="hardwaremon-transition" data-start="0" data-duration="7.5" data-width="960" data-height="336">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="title desc">
+  <title id="title">HardwareMon — a new foundation</title>
+  <desc id="desc">The planned transition from Flutter, Python and a local HTTP server to a Rust telemetry engine with native interfaces and direct system access.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111423"/><stop offset="1" stop-color="#1A2036"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DA7FF"/><stop offset="1" stop-color="#6677ED"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#A6B2FF" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="960" height="336" rx="22" fill="url(#bg)"/>
+  <rect width="960" height="336" rx="22" fill="url(#grid)"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <g id="headline">
+      <path d="M51 38V70 M82 38V70 M51 58H60L68 48L74 54H82" fill="none" stroke="url(#blue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="103" y="50" font-size="12" letter-spacing="2.3" font-weight="700" fill="#AAB5FF">HARDWAREMON / NEXT GENERATION</text>
+      <text x="103" y="82" font-size="32" font-weight="700" fill="#F5F6FF">A new foundation.</text>
+      <rect x="766" y="37" width="151" height="28" rx="14" fill="#252C49" stroke="#53619D"/>
+      <text x="841.5" y="56" fill="#C2CAFF" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle">REWRITE PLANNED</text>
+    </g>
+    <g id="old">
+      <rect x="42" y="112" width="351" height="163" rx="15" fill="#191E2E" stroke="#41495F"/>
+      <text x="61" y="139" fill="#AEB6CA" font-size="11" letter-spacing="1.7" font-weight="700">CURRENT DESKTOP</text>
+      <g font-size="18" fill="#DDE1ED" font-weight="600">
+        <rect x="60" y="151" width="315" height="32" rx="7" fill="#262D40"/><text x="73" y="173">Flutter / Dart</text>
+        <rect x="60" y="189" width="315" height="32" rx="7" fill="#262D40"/><text x="73" y="211">Local HTTP + JSON</text>
+        <rect x="60" y="227" width="315" height="32" rx="7" fill="#262D40"/><text x="73" y="249">Python / FastAPI</text>
+      </g>
+    </g>
+    <g id="arrow" fill="none" stroke-linecap="round">
+      <path d="M411 194H542" stroke="#414B70" stroke-width="2"/>
+      <path id="pulse" d="M411 194H542" stroke="#9CA9FF" stroke-width="3" stroke-dasharray="24 107" stroke-dashoffset="0"/>
+      <path d="m534 186 8 8-8 8" stroke="#9CA9FF" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g id="next">
+      <rect id="next-border" x="567" y="112" width="351" height="163" rx="15" fill="#202A49" stroke="#8292F5" stroke-width="1.5"/>
+      <text x="586" y="139" fill="#B9C4FF" font-size="11" letter-spacing="1.7" font-weight="700">PROPOSED ARCHITECTURE</text>
+      <g font-size="18" fill="#F0F2FF" font-weight="600">
+        <rect x="585" y="151" width="315" height="32" rx="7" fill="#34416B"/><text x="598" y="173">Native interfaces</text>
+        <rect x="585" y="189" width="315" height="32" rx="7" fill="#34416B"/><text x="598" y="211">Shared Rust core</text>
+        <rect x="585" y="227" width="315" height="32" rx="7" fill="#34416B"/><text x="598" y="249">Direct OS + hardware APIs</text>
+      </g>
+    </g>
+    <g id="footer">
+      <text x="42" y="309" fill="#E3E7FA" font-size="17" font-weight="600">Know more about your hardware. Use less of it.</text>
+      <text x="918" y="309" fill="#A9B5D3" font-size="12" text-anchor="end">Windows · Linux · macOS · iOS · Android</text>
+    </g>
+  </g>
+</svg>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.from("#headline",{opacity:0,y:12,duration:0.65,ease:"power2.out"},0);
+tl.from("#old",{opacity:0,x:-18,duration:0.65,ease:"power2.out"},0.55);
+tl.from("#arrow",{opacity:0,duration:0.35},1.45);
+tl.fromTo("#pulse",{strokeDashoffset:131},{strokeDashoffset:0,duration:1.1,ease:"none",repeat:2},1.8);
+tl.from("#next",{opacity:0,x:18,duration:0.8,ease:"power2.out"},2.0);
+tl.from("#footer",{opacity:0,y:8,duration:0.6,ease:"power2.out"},3.1);
+tl.to("#next-border",{strokeOpacity:0.55,duration:0.5,yoyo:true,repeat:3},4);
+tl.to({}, {duration:1.5},6);
+window.__timelines=window.__timelines||{};
+window.__timelines["hardwaremon-transition"]=tl;
+</script>
+</body>
+</html>
