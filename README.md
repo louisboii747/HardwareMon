@@ -4,7 +4,7 @@
 
 <h1 align="center">HardwareMon</h1>
 
-<p align="center">Know more about your hardware. Use less of it.</p>
+<p align="center">Cross-platform hardware monitoring. Rebuilding in Rust.</p>
 
 <p align="center">
   <a href="#the-next-generation"><img src="https://img.shields.io/badge/status-rewrite%20planned-5261D1?style=flat-square" alt="Status: rewrite planned"></a>
@@ -24,25 +24,23 @@
   <img src="assets/branding/transition.svg" width="960" alt="Planned transition from Flutter and Python to native interfaces, a Rust engine and direct OS APIs">
 </p>
 
-HardwareMon is a cross-platform hardware monitor for Windows, Linux, macOS and Android, with native iOS development in the repository. It began as a small Python application and grew into a monitoring suite with historical analytics, gaming sessions, benchmarks, plugins and native distribution.
+HardwareMon started as a small Python hardware monitor. Today it supports Windows, Linux, macOS and Android, with a native iOS implementation in development. It includes historical analytics, gaming sessions, benchmarks and plugins.
 
-The next step is a complete overhaul, built around Rust and direct integration with each operating system.
+I'm planning a full rewrite across all five platforms, with a shared Rust engine and native system collectors.
 
 > [!NOTE]
 > The rewrite is planned, not yet available. Existing downloads continue to use the current implementation. See the [current release documentation](README.current.md) for installation, features and development instructions. The graphic above illustrates the proposed architecture, not a completed product.
 
 ## The next generation
 
-HardwareMon should tell you as much as possible about your machine without becoming a noticeable workload itself.
+The desktop application currently runs a bundled Python/FastAPI service alongside Flutter. The interface retrieves telemetry through a local HTTP API. That means running separate runtimes and serialising data that never needs to leave the machine.
 
-The current desktop application uses Flutter and a bundled Python/FastAPI service, communicating over a local HTTP API. This architecture helped HardwareMon grow across platforms, but introduces multiple runtimes, process and serialisation overhead, and limits how directly the interface can interact with telemetry.
+I want HardwareMon to use less memory and CPU, start faster and collect more hardware data. The rewrite will address the architecture as well as the interface.
 
-We're planning to replace that architecture rather than simply porting the existing code.
-
-- **Less overhead.** Replace the mandatory local HTTP server, Python and Flutter runtimes with compiled native code. Measure memory, CPU, startup time and frame pacing against the existing releases.
-- **Deeper monitoring.** Build dedicated platform collectors using kernel interfaces, native system APIs and vendor libraries instead of relying on a lowest-common-denominator data model.
-- **A new visual identity.** Rebuild the interface with responsive GPU-accelerated graphs, hardware topology, interactive timelines and smooth, refresh-rate-aware motion.
-- **Trustworthy data.** Report the source, unit and availability of each metric. Never substitute a fabricated reading when hardware or an OS does not expose it.
+- Remove the mandatory local HTTP server, Python and Flutter runtimes from the desktop application.
+- Collect data through native OS interfaces and hardware vendor libraries, including sensors the current collectors miss.
+- Rebuild the desktop interface with GPU-accelerated graphs, hardware topology views and interactive timelines.
+- Show the source and unit of each reading, and mark unsupported sensors as unavailable.
 
 ## Planned architecture
 
@@ -56,13 +54,13 @@ A reusable Rust engine will handle hardware discovery, telemetry, analytics, his
 | iOS | SwiftUI, WidgetKit and ActivityKit | Rust core with permitted native Apple APIs |
 | Android | Kotlin and Jetpack Compose | Rust core with Android SDK / NDK bridges |
 
-Rust will be the shared foundation, not a requirement to replace every useful native platform integration. The Windows and Linux UI framework is still to be evaluated; wgpu-based rendering is a candidate. Swift and Kotlin will remain where they provide a better platform experience.
+Swift and Kotlin will remain for native Apple and Android interfaces. I'll evaluate Rust UI frameworks for Windows and Linux, including options built on wgpu, before committing to one.
 
 Isolated plugin hosts and privileged collectors may still use separate processes where necessary. Local monitoring will not require an account or network connection.
 
-## Beyond basic hardware monitoring
+## Planned hardware coverage
 
-The planned collectors will aim to expose more information where the hardware, drivers, permissions and operating system allow it.
+The collectors will target the following additions, subject to hardware and OS support.
 
 | Area | Intended expansion |
 | --- | --- |
@@ -78,13 +76,11 @@ The planned collectors will aim to expose more information where the hardware, d
 
 Sensor support will vary by device. Android and iOS sandbox restrictions, macOS API availability and Windows driver requirements still apply. Rust cannot bypass these restrictions.
 
-## Performance by design
+## Performance testing
 
-A hardware monitor should not have to choose between a fluid interface and low resource use.
+The engine will sample sensors independently of the UI refresh rate, cache hardware inventory and adjust polling intervals to the cost of each query. The UI should stop rendering when hidden.
 
-The new engine will separate telemetry sampling from rendering, cache static hardware inventory, use adaptive collection intervals and avoid rendering when the interface is not visible. Expensive queries will be scheduled only when needed.
-
-We will establish repeatable baselines for the current release and compare them with the Rust prototypes at equivalent functionality. Performance improvements are goals, not measured claims at this stage.
+I'll benchmark startup time, memory use, idle CPU use and frame pacing against the current release with equivalent features enabled. There are no measured performance improvements to report yet.
 
 ## Development roadmap
 
@@ -96,7 +92,7 @@ We will establish repeatable baselines for the current release and compare them 
 - [ ] Validate data migration, accessibility, packaging and hardware compatibility.
 - [ ] Prepare a new major release once the replacement is ready.
 
-The scope and order may change as prototypes are tested. Existing releases remain available during development.
+The roadmap may change after testing on real hardware.
 
 ## Use HardwareMon today
 
@@ -117,7 +113,7 @@ See [all current installation and update instructions](README.current.md#install
 
 ## Contributing
 
-Feedback on hardware coverage, native API integrations, interface design and performance is welcome. When proposing a feature, include the platform, hardware and expected behaviour where possible.
+If you have suggestions for the rewrite, please open an issue. For hardware requests, include your OS, device model and the metric you want HardwareMon to report.
 
 The [current implementation documentation](README.current.md) remains available for contributors working on existing code.
 
