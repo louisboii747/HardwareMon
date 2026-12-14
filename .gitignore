@@ -1,109 +1,14 @@
-# ─────────────────────────────────────────────
-# OS / Editor
-# ─────────────────────────────────────────────
-
+/target/
 .DS_Store
-Thumbs.db
-.vscode/
-
-# ─────────────────────────────────────────────
-# Environment / Secrets
-# ─────────────────────────────────────────────
-
-.env
-*.env
-config.json
-secrets.json
-
-# ─────────────────────────────────────────────
-# Python
-# ─────────────────────────────────────────────
-
-.venv/
-venv/
-
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-*$py.class
-
-# ─────────────────────────────────────────────
-# Flutter / Dart
-# ─────────────────────────────────────────────
-
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-
-hardwaremon_app/build/
-
-# Sentry Native / Crashpad runtime database
-hardwaremon_app/.sentry-native/
-
-# Generated Windows Flutter files
-hardwaremon_app/windows/flutter/generated_plugin_registrant.cc
-hardwaremon_app/windows/flutter/generated_plugins.cmake
-
-# ─────────────────────────────────────────────
-# PyInstaller
-# ─────────────────────────────────────────────
-
-
-build/
-dist/
-
-hardwaremon_app/backend_fastapi/build/
-hardwaremon_app/backend_fastapi/dist/
-
-# Ignore all spec backups
-*.spec.bak
-
-# Keep required backend spec
-!hardwaremon_app/backend_fastapi/backend.spec
-
-# ─────────────────────────────────────────────
-# Installer
-# ─────────────────────────────────────────────
-
-installer/staging/
-installer/Output/
-
-# ─────────────────────────────────────────────
-# Linux packaging
-# ─────────────────────────────────────────────
-
-.flatpak-builder/
-build-dir/
-python-packages/
-
-# ─────────────────────────────────────────────
-# Misc
-# ─────────────────────────────────────────────
-
-*.egg-info/
-*.egg
 .idea/
-hardwaremon_app/backend_fastapi/lhm_data.json
-hardwaremon.db
-*.db
-LibreHardwareMonitor.config
-hardwaremon-private.asc
-private-key-base64.txt
-
-# ─────────────────────────────────────────────
-# Bruno API Client
-# ─────────────────────────────────────────────
-
-# Machine-specific Bruno state
-.bruno-state/
-
-# Generated FastAPI OpenAPI export
-hardwaremon_app/backend_fastapi/hardwaremon-openapi.json
-
-# ─────────────────────────────────────────────
-# Local Agent Skills
-# ─────────────────────────────────────────────
-
-/.agents/
-/~/.codex/skills/
+*.swp
+.env
+.env.*
+!.env.example
+/local-data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+**/.gradle/
+**/build/
+**/DerivedData/
