@@ -1,6 +1,6 @@
 # Architecture proposal
 
-Status: planning; only the minimal core and CLI compile targets are scaffolded.
+The core provides a platform-neutral telemetry model and immutable snapshots. The CLI is a minimal development entry point. Collector interfaces, sampling and application integration are planned.
 
 ```mermaid
 flowchart TD
@@ -15,9 +15,9 @@ flowchart TD
 
 ## Boundaries
 
-The core owns platform-neutral metric definitions, discovery contracts, sampling coordination and immutable snapshots. Platform collectors implement the contracts; application composition selects the relevant platform implementation at compile time. Avoid core-to-collector dependency cycles. Analytics consumes snapshots and persists history independently. UI consumes snapshots directly; do not serialize telemetry through localhost.
+The core owns platform-neutral metric definitions and immutable snapshots. Future platform collectors will implement core discovery and sampling contracts. Application composition will select the collector at compile time. Keep dependencies directed toward the core. Analytics will consume snapshots and persist history independently. The UI will consume snapshots directly in-process.
 
-Use monotonic time for sampling intervals and wall-clock time for display/history. Define units, device identity, provenance, capability status, freshness and errors before exposing a collector. Separate inventory refresh from high-frequency sampling; use bounded queues/backpressure, cancel work at shutdown, and cache expensive queries. No busy polling or per-frame sensor reads.
+The telemetry model uses wall-clock timestamps for display and history. Use monotonic time for future sampling intervals. Define collector provenance and freshness policies before exposing a collector. Separate inventory refresh from high-frequency sampling, use bounded queues with backpressure, cancel work at shutdown, and cache expensive queries. Avoid busy polling and per-frame sensor reads.
 
 ## Process and privilege model
 
@@ -25,4 +25,4 @@ Normal reads remain in-process. Only introduce a narrowly scoped helper for a de
 
 ## Open decisions
 
-Desktop toolkit and renderer, metric schema, collector trait shape, FFI mechanism, history schema, plugin protocol and exact performance budgets are intentionally undecided. Evaluate prototypes and real-device measurements before selecting dependencies or promising coverage.
+Desktop toolkit and renderer, the metric catalog, collector trait shape, FFI mechanism, history schema, plugin protocol and exact performance budgets are intentionally undecided. Evaluate prototypes and real-device measurements before selecting dependencies or promising coverage.

@@ -5,7 +5,7 @@
 <p align="center"><img src="assets/branding/transition.gif" width="720" alt="Proposed transition to the Rust engine and native interfaces"></p>
 
 > [!IMPORTANT]
-> This is the experimental rewrite branch, not a working replacement for HardwareMon. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). No telemetry is implemented here yet.
+> This is the experimental rewrite branch. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). The core defines the telemetry model. Platform collectors are planned.
 
 ## Direction
 

@@ -1,6 +1,7 @@
 //! Shared HardwareMon engine foundation.
-//! Hardware discovery and telemetry are not implemented yet.
 #![forbid(unsafe_code)]
+
+pub mod telemetry;
 
 /// Product name shared by development entry points.
 pub const PRODUCT_NAME: &str = "HardwareMon";
