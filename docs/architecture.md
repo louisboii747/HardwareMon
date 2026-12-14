@@ -1,6 +1,6 @@
 # Architecture proposal
 
-The core provides a platform-neutral telemetry model and immutable snapshots. The CLI is a minimal development entry point. Collector interfaces, sampling and application integration are planned.
+The core provides a platform-neutral telemetry model and immutable snapshots. The Linux collector returns these snapshots through a concrete sampling API. The CLI is a minimal development entry point.
 
 ```mermaid
 flowchart TD
@@ -15,9 +15,9 @@ flowchart TD
 
 ## Boundaries
 
-The core owns platform-neutral metric definitions and immutable snapshots. Future platform collectors will implement core discovery and sampling contracts. Application composition will select the collector at compile time. Keep dependencies directed toward the core. Analytics will consume snapshots and persist history independently. The UI will consume snapshots directly in-process.
+The core owns platform-neutral telemetry types and immutable snapshots. The Linux collector depends on the core and owns its Linux file access, parsing and previous samples. A common discovery and sampling contract is open for future milestones. Application composition will select the collector at compile time. Analytics will consume snapshots and persist history independently. The UI will consume snapshots directly in-process.
 
-The telemetry model uses wall-clock timestamps for display and history. Use monotonic time for future sampling intervals. Define collector provenance and freshness policies before exposing a collector. Separate inventory refresh from high-frequency sampling, use bounded queues with backpressure, cancel work at shutdown, and cache expensive queries. Avoid busy polling and per-frame sensor reads.
+The telemetry model uses wall-clock timestamps for display and history. The [Linux collector](../crates/collectors/linux/README.md) documents its sources and availability rules. The caller sets the sampling cadence and should use monotonic time for scheduled intervals. Future application integration should use bounded queues with backpressure, cancel work at shutdown and avoid per-frame sensor reads.
 
 ## Process and privilege model
 

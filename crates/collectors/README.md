@@ -1,3 +1,5 @@
-# Native collectors (planned)
+# Native collectors
 
-Each OS gets a separate Rust crate when its first collector is implemented. Keep OS types, unsafe calls, native libraries and permissions within the platform boundary. Expose normalized readings to the core. Sampling is independent of UI rendering; cache inventory and report unavailable metrics explicitly. No collector crate is registered yet.
+Each OS gets a separate Rust crate when its first collector is implemented. Keep OS types, native libraries, permissions and any necessary unsafe calls within the platform boundary. Return normalized core readings, cache inventory and keep sampling independent of UI rendering.
+
+The [Linux collector](linux/README.md) is the first registered collector crate and covers CPU and memory. The remaining platforms are planned.

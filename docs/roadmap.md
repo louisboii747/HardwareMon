@@ -4,7 +4,7 @@ Each milestone should be a small, testable change. No dates or performance claim
 
 - [ ] Validate workspace on Windows, Linux and macOS; establish baseline measurements for the existing app.
 - [x] Define typed metric model, capability states, units, timestamps, immutable snapshots and fixtures.
-- [ ] Implement first read-only Linux collector (CPU and memory) with parser tests and verify against OS tools.
+- [x] Implement first read-only Linux collector (CPU and memory) with parser tests and verify against OS tools.
 - [ ] Implement Windows and macOS equivalents; expand inventory and sensor coverage with permission-aware tests.
 - [ ] Prototype GPU desktop UI; measure startup, idle resource usage and frame pacing before selecting toolkit.
 - [ ] Define FFI boundaries and prototype native Apple and Android app integration.

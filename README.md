@@ -5,7 +5,7 @@
 <p align="center"><img src="assets/branding/transition.gif" width="720" alt="Proposed transition to the Rust engine and native interfaces"></p>
 
 > [!IMPORTANT]
-> This is the experimental rewrite branch. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). The core defines the telemetry model. Platform collectors are planned.
+> This is the experimental rewrite branch. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). The core defines the telemetry model, and the Linux collector provides CPU and memory readings.
 
 ## Direction
 
@@ -18,7 +18,7 @@ The aim is lower overhead, better native hardware coverage and a responsive inte
 | Path | Responsibility |
 | --- | --- |
 | `crates/core` | Shared engine and platform-neutral domain model |
-| `crates/collectors` | Native platform telemetry implementations (planned) |
+| `crates/collectors` | Native Linux CPU and memory collection and plans for other platforms |
 | `crates/analytics` | History, aggregation and benchmarks (planned) |
 | `crates/ffi` | Narrow native-language bindings (planned) |
 | `apps/desktop` | Rust GPU UI for Windows and Linux (planned) |
@@ -29,7 +29,7 @@ The aim is lower overhead, better native hardware coverage and a responsive inte
 | `tests` | Cross-platform fixtures and integration testing plans |
 | `docs` | Architecture, migration and roadmap |
 
-The root Cargo workspace currently includes only the core and CLI. Other directories document intended boundaries; they are not yet implemented crates or apps.
+The Cargo workspace includes the core, Linux collector and development CLI.
 
 ## Development
 
@@ -39,7 +39,7 @@ cargo check --workspace
 cargo test --workspace
 cargo run -p hardwaremon-cli
 ```
-The CLI prints the project name only. It does not collect hardware data.
+The CLI prints the project name. The [Linux collector](crates/collectors/linux/README.md) exposes a library API for sampling.
 
 Read the [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [migration plan](docs/migration.md), and [telemetry coverage plan](docs/telemetry.md) before adding features.
 
