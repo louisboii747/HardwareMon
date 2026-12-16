@@ -1,6 +1,37 @@
-# HardwareMon desktop Overview
+# HardwareMon desktop navigation
 
-**Recommendation for review · B, Refined Native.** Someone checking a slowdown can scan three values in one column, then compare their histories on the same scale. The layout works with a native source list, toolbar and three selectable rows. Each row can explain a missing sensor without moving the others. C has the most distinctive interaction for investigating a spike. A is the best fit for comparing exact readings across many sensors.
+**Current recommendation · A collapsible sidebar with one resource per view.** Use the [editable navigation study](metric-navigation.pen) for the latest proposal. It builds on Refined Native and moves history out of Overview. All ten frames are static, with illustrative telemetry and proposed controls. The original studies below remain available for comparison.
+
+![Five resource rows with a persistent sidebar](previews/navigation/overview.png)
+
+### Choosing a resource
+
+On a wide window, keep the 220-unit sidebar visible. Choosing a metric takes one click from any page. An always-hidden menu would add a step each time someone switches between CPU and memory. Keep labels alongside icons so a storage drive and a memory module are easy to tell apart.
+
+| Destination | What appears first |
+| --- | --- |
+| [Overview](previews/navigation/overview.png) | One current value per resource. Select the whole row to open its detail view. |
+| [CPU](previews/navigation/cpu.png) | Aggregate utilisation. Expand logical CPUs only when investigating uneven load. |
+| [Memory](previews/navigation/memory.png) | Used capacity in GiB, a percentage trace, available memory and swap. |
+| [GPU](previews/navigation/gpu.png) | Activity and dedicated memory. Temperature access can fail independently. |
+| [Storage](previews/navigation/storage.png) | Used and free capacity, with read and write rates below. |
+| [Network](previews/navigation/network.png) | Download history, upload rate, link speed and interface. |
+| [Settings](previews/navigation/settings.png) | Appearance, start page, navigation and sampling preferences. |
+| [Account](previews/navigation/account.png) | Local user and privacy information. Monitoring works without signing in. |
+
+### Resizing and interaction
+
+Below 840 units, or when the sidebar is hidden manually, show a [menu button beside the page title](previews/navigation/compact.png). It opens the [same ordered destinations](previews/navigation/drawer.png) over the current view. Keep Settings and Account at the bottom. Scroll the list at short heights. On narrow Overview layouts, drop the Device column before truncating a reading.
+
+Give the button the accessible name “Show navigation” and expose its expanded state. Move focus to the selected item when opened. Arrow keys move through destinations and Enter selects. Escape dismisses the drawer and returns focus to the button. Selection closes the drawer and moves focus to the new heading. Keep pause state and the selected time range across resources.
+
+Use the host window frame. These studies show the content area at 1000 × 640 and 560 × 640. Use Inter as a system font stand-in, 21 for titles, 15 for navigation, 14 for rows and 30 for the primary reading. The light selection uses white on #3456BA. Use system selection colours for dark and high-contrast appearances. Reserve the chart colour for a single resource per page.
+
+The Linux collector currently covers CPU, memory, swap and uptime. Other resources and preferences illustrate future capabilities. Preserve the destination and show the reason when a sensor is unavailable. Never substitute zero. Native keyboard handling, resizing and theme changes remain untested.
+
+## Original Overview studies
+
+The original B layout compared three histories on one screen. C explores investigating a spike. A focuses on comparing exact readings across many sensors.
 
 These are editable Pen.dev proposals. No direction or desktop toolkit has been adopted. The screenshots use a common synthetic minute so the layouts can be compared. Hardware, operating systems, history, navigation and controls are illustrative. The examples are interchangeable across platforms.
 
