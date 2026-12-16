@@ -24,7 +24,7 @@ The aim is lower overhead, better native hardware coverage and a responsive inte
 | `apps/desktop` | Rust GPU UI for Windows and Linux (planned) |
 | `apps/apple` | SwiftUI for macOS and iOS (planned) |
 | `apps/android` | Kotlin/Compose (planned) |
-| `apps/cli` | Minimal development entry point |
+| `apps/cli` | Linux telemetry CLI with text and JSON output |
 | `packaging` | Platform distribution plans |
 | `tests` | Cross-platform fixtures and integration testing plans |
 | `docs` | Architecture, migration and roadmap |
@@ -37,9 +37,21 @@ Install stable Rust with edition 2024 support (Rust 1.85 or newer).
 ```sh
 cargo check --workspace
 cargo test --workspace
-cargo run -p hardwaremon-cli
+cargo run -p hardwaremon-cli -- --help
 ```
-The CLI prints the project name. The [Linux collector](crates/collectors/linux/README.md) exposes a library API for sampling.
+### Development telemetry CLI
+
+On Linux, run these commands for a single snapshot, continuous text output or a JSON stream every 500 ms.
+
+```sh
+cargo run -q -p hardwaremon-cli
+cargo run -q -p hardwaremon-cli -- --watch
+cargo run -q -p hardwaremon-cli -- --json --interval-ms 500
+```
+
+Use `--json` alone for a single JSON record. The first snapshot shows stale CPU utilisation because the collector needs two observations. Watch mode reuses the collector and defaults to 1000 ms. A positive `--interval-ms` value enables watch mode. Stop with Ctrl+C.
+
+Other operating systems support help and argument validation. Sampling exits with status 1 and a diagnostic on stderr. Invalid arguments exit with status 2. Individual unavailable metrics remain in the [output](docs/telemetry.md#development-cli-output) and do not cause a failure.
 
 Read the [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [migration plan](docs/migration.md), and [telemetry coverage plan](docs/telemetry.md) before adding features.
 

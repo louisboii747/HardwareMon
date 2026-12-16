@@ -1,6 +1,6 @@
 # Architecture proposal
 
-The core provides a platform-neutral telemetry model and immutable snapshots. The Linux collector returns these snapshots through a concrete sampling API. The CLI is a minimal development entry point.
+The core provides a platform-neutral telemetry model and immutable snapshots. The Linux collector returns these snapshots through a concrete sampling API. The development CLI samples the Linux collector in-process.
 
 ```mermaid
 flowchart TD
@@ -15,9 +15,9 @@ flowchart TD
 
 ## Boundaries
 
-The core owns platform-neutral telemetry types and immutable snapshots. The Linux collector depends on the core and owns its Linux file access, parsing and previous samples. A common discovery and sampling contract is open for future milestones. Application composition will select the collector at compile time. Analytics will consume snapshots and persist history independently. The UI will consume snapshots directly in-process.
+The core owns platform-neutral telemetry types and immutable snapshots. The Linux collector depends on the core and owns its Linux file access, parsing and previous samples. A common discovery and sampling contract is open for future milestones. The CLI selects the collector at compile time and owns argument parsing, scheduling, shutdown and output formatting. Analytics will consume snapshots and persist history independently. The UI will consume snapshots directly in-process.
 
-The telemetry model uses wall-clock timestamps for display and history. The [Linux collector](../crates/collectors/linux/README.md) documents its sources and availability rules. The caller sets the sampling cadence and should use monotonic time for scheduled intervals. Future application integration should use bounded queues with backpressure, cancel work at shutdown and avoid per-frame sensor reads.
+The telemetry model uses wall-clock timestamps for display and history. The [Linux collector](../crates/collectors/linux/README.md) documents its sources and availability rules. The CLI uses a monotonic clock and subtracts sampling and output time from each interval. If a sample overruns, the next starts immediately. Slow output applies backpressure without queuing snapshots. A termination signal wakes the interval wait so the CLI can exit after flushing the current snapshot. Future application integration should use bounded queues with backpressure, cancel work at shutdown and avoid per-frame sensor reads.
 
 ## Process and privilege model
 

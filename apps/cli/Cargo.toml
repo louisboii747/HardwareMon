@@ -8,3 +8,13 @@ publish.workspace = true
 
 [dependencies]
 hardwaremon-core = { path = "../../crates/core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+hardwaremon-linux = { path = "../../crates/collectors/linux" }
+ctrlc = { version = "3", features = ["termination"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
