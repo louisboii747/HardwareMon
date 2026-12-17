@@ -59,6 +59,7 @@ dependencies = [
  "ctrlc",
  "hardwaremon-core",
  "hardwaremon-linux",
+ "hardwaremon-macos",
  "serde",
  "serde_json",
 ]
@@ -75,6 +76,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hardwaremon-macos"
+version = "0.1.0"
+dependencies = [
+ "hardwaremon-core",
+ "libc",
+ "mach2",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -85,6 +95,15 @@ name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "mach2"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a1b95cd5421ec55b445b5ae102f5ea0e768de1f82bd3001e11f426c269c3aea"
+dependencies = [
+ "libc",
+]
 
 [[package]]
 name = "memchr"

@@ -145,7 +145,7 @@ fn human_output_labels_values_and_failures() {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 #[test]
 fn unsupported_platform_cannot_start_watch() {
     let options = options(&["--watch", "--json"]).unwrap().unwrap();

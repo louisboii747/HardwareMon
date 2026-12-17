@@ -5,7 +5,7 @@
 <p align="center"><img src="assets/branding/transition.gif" width="720" alt="Proposed transition to the Rust engine and native interfaces"></p>
 
 > [!IMPORTANT]
-> This is the experimental rewrite branch. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). The core defines the telemetry model, and the Linux collector provides CPU and memory readings.
+> This is the experimental rewrite branch. The existing application and releases remain on [main](https://github.com/louisboii747/HardwareMon/tree/main). The core defines the telemetry model, the Linux collector provides CPU and memory readings, and the macOS collector provides CPU readings.
 
 ## Direction
 
@@ -18,18 +18,18 @@ The aim is lower overhead, better native hardware coverage and a responsive inte
 | Path | Responsibility |
 | --- | --- |
 | `crates/core` | Shared engine and platform-neutral domain model |
-| `crates/collectors` | Native Linux CPU and memory collection and plans for other platforms |
+| `crates/collectors` | Linux CPU and memory collection, macOS CPU collection |
 | `crates/analytics` | History, aggregation and benchmarks (planned) |
 | `crates/ffi` | Narrow native-language bindings (planned) |
 | `apps/desktop` | Rust GPU UI for Windows and Linux (planned) |
 | `apps/apple` | SwiftUI for macOS and iOS (planned) |
 | `apps/android` | Kotlin/Compose (planned) |
-| `apps/cli` | Linux telemetry CLI with text and JSON output |
+| `apps/cli` | Linux and macOS telemetry CLI with text and JSON output |
 | `packaging` | Platform distribution plans |
 | `tests` | Cross-platform fixtures and integration testing plans |
 | `docs` | Architecture, migration and roadmap |
 
-The Cargo workspace includes the core, Linux collector and development CLI.
+The Cargo workspace includes the core, Linux and macOS collectors and development CLI.
 
 ## Development
 
@@ -41,7 +41,7 @@ cargo run -p hardwaremon-cli -- --help
 ```
 ### Development telemetry CLI
 
-On Linux, run these commands for a single snapshot, continuous text output or a JSON stream every 500 ms.
+On Linux or macOS, run these commands for a single snapshot, continuous text output or a JSON stream every 500 ms.
 
 ```sh
 cargo run -q -p hardwaremon-cli

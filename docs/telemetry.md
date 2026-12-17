@@ -13,6 +13,10 @@ The `hardwaremon_core::telemetry` module defines telemetry types using the Rust 
 
 The [Linux collector](../crates/collectors/linux/README.md) emits CPU utilisation and frequency, core counts, system uptime, physical memory and swap readings. Its documentation lists the metric IDs, kernel sources and availability rules.
 
+## macOS telemetry
+
+The [macOS collector](../crates/collectors/macos/README.md) reports CPU model, vendor when exposed, build architecture, physical and logical core counts and aggregate utilisation. It emits only the three numeric readings on device `cpu`.
+
 ## Development CLI output
 
 The [CLI](../README.md#development-telemetry-cli) prints CPU metadata and one row per reading. Device IDs such as `cpu/0` identify logical CPUs. Text output scales byte totals using binary units, displays clocks in MHz and shows uptime in seconds.

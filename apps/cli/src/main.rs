@@ -4,10 +4,10 @@ use std::io::{self, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(target_os = "linux", target_os = "macos", test))]
 mod output;
 
-const HELP: &str = "HardwareMon Linux telemetry
+const HELP: &str = "HardwareMon telemetry
 Usage: hardwaremon-cli [--json] [--watch] [--interval-ms MS]
 
 By default, print one snapshot. CPU utilisation needs a second sample.
@@ -62,18 +62,18 @@ fn main() -> ExitCode {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 fn run(_: Options) -> io::Result<()> {
     Err(io::Error::new(
         io::ErrorKind::Unsupported,
         format!(
-            "telemetry is unsupported on {}. Only Linux is currently supported.",
+            "telemetry is unsupported on {}. Only Linux and macOS are currently supported.",
             std::env::consts::OS
         ),
     ))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn run(options: Options) -> io::Result<()> {
     use std::sync::mpsc::{self, RecvTimeoutError};
     use std::time::Instant;
@@ -85,7 +85,10 @@ fn run(options: Options) -> io::Result<()> {
         })
         .map_err(io::Error::other)?;
     }
+    #[cfg(target_os = "linux")]
     let mut collector = hardwaremon_linux::LinuxCollector::new();
+    #[cfg(target_os = "macos")]
+    let mut collector = hardwaremon_macos::MacosCollector::new();
     let mut out = io::BufWriter::new(io::stdout().lock());
     loop {
         let start = Instant::now();
